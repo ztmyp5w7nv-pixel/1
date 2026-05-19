@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#170f12" />
+    <title>Bu El Beni Dillerde</title>
+    <link rel="preload" href="./siir5.mp3" as="audio" type="audio/mpeg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="is-locked">
+    <div class="backdrop" aria-hidden="true">
+      <div class="glow glow-a"></div>
+      <div class="glow glow-b"></div>
+      <div class="glow glow-c"></div>
+      <div class="grain"></div>
+    </div>
+
+    <button class="start-screen" id="startScreen" type="button">
+      <span class="start-screen__frame"></span>
+      <span class="start-screen__eyebrow">Bilim Şenliği Sunumu</span>
+      <strong class="start-screen__title">Bu El Beni<br />Dillerde</strong>
+      <span class="start-screen__meta">Sesli Şiir • 01:00</span>
+      <span class="start-screen__hint">Şiiri başlatmak için ekrana dokun</span>
+      <span class="start-screen__note">
+        Mobil tarayıcılar sesli otomatik başlatmayı engellediği için ilk dokunuş gerekiyor.
+      </span>
+    </button>
+
+    <audio id="poemAudio" src="./siir5.mp3" preload="auto" loop playsinline></audio>
+
+    <main class="app">
+      <section class="hero">
+        <div class="hero__topline">
+          <span class="pill">Sesli Şiir</span>
+          <span class="pill">01:00</span>
+        </div>
+
+        <div class="hero__copy">
+          <p class="eyebrow">Kısa ve yoğun bir şiir akışı</p>
+          <h1>Bu El Beni<br />Dillerde</h1>
+          <p class="intro">
+            Şiir tek dokunuşla başlar, döngüde devam eder ve sözler zaman damgaları olmadan ritimle
+            birlikte parlayarak öne çıkar.
+          </p>
+        </div>
+
+        <section class="player-card" aria-label="Şiir oynatıcısı">
+          <div class="player-card__halo"></div>
+          <div class="player-card__header">
+            <span class="player-card__label">Canlı akış</span>
+            <span class="player-card__status" id="playState">Başlatılmadı</span>
+          </div>
+
+          <div class="player-card__core">
+            <div class="orb">
+              <svg class="progress-ring" viewBox="0 0 180 180" aria-hidden="true">
+                <circle class="progress-ring__track" cx="90" cy="90" r="74"></circle>
+                <circle class="progress-ring__value" cx="90" cy="90" r="74"></circle>
+              </svg>
+              <div class="orb__center">
+                <span class="orb__label">Süre</span>
+                <strong id="currentTime">00:00</strong>
+                <span id="totalTime">01:00</span>
+              </div>
+            </div>
+
+            <div class="equalizer" id="equalizer" aria-hidden="true"></div>
+          </div>
+
+          <div class="controls">
+            <button class="control-button" id="soundToggle" type="button">Sesi Kapat</button>
+            <button class="control-button control-button--ghost" id="restartButton" type="button">
+              Baştan Sar
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="lyrics">
+        <div class="section-title">
+          <p class="eyebrow">Şiirin sözleri</p>
+          <h2>Transkriptten gelen sayılar temizlendi, sadece sözler bırakıldı</h2>
+        </div>
+
+        <div class="verses" id="verses">
+          <article class="verse-card is-active" data-start="0" data-end="9" style="--delay: 0s;">
+            <span class="verse-card__index">I</span>
+            <p>Bu el beni dillerde yürü Eylül'ün avabu söyledim şarkı gerden elinden Bade yine</p>
+          </article>
+
+          <article class="verse-card" data-start="9" data-end="16" style="--delay: 0.6s;">
+            <span class="verse-card__index">II</span>
+            <p>Bu şeylerim olmadığım bir methu neyler çok Sada bu şeyleri ne zaman biter alem</p>
+          </article>
+
+          <article class="verse-card" data-start="16" data-end="24" style="--delay: 1.2s;">
+            <span class="verse-card__index">III</span>
+            <p>Beni Yarabbi bu halka Neyledim gece gündüz ağlamaktan göz yaşını döndü sene</p>
+          </article>
+
+          <article class="verse-card" data-start="24" data-end="32" style="--delay: 1.8s;">
+            <span class="verse-card__index">IV</span>
+            <p>Ben bu dertten ağlamazdım ettiğim olsa Hele şöyle bennam olmuşum ki gezerim</p>
+          </article>
+
+          <article class="verse-card" data-start="32" data-end="40" style="--delay: 2.4s;">
+            <span class="verse-card__index">V</span>
+            <p>Dilden dile Cevri Dilber bir yana halkın sitemi bir bana yalnız düşman değil</p>
+          </article>
+
+          <article class="verse-card" data-start="40" data-end="49" style="--delay: 3s;">
+            <span class="verse-card__index">VI</span>
+            <p>Dostum dahi düşman bana Halim Rahim Elif Kimse demez ne oldu sana ya ilahi sen</p>
+          </article>
+
+          <article class="verse-card" data-start="49" data-end="56" style="--delay: 3.6s;">
+            <span class="verse-card__index">VII</span>
+            <p>Bilirsin bu Ömer'in halini Merhamet kıl sen esirge ben günahkâr kulunun ol</p>
+          </article>
+
+          <article class="verse-card" data-start="56" data-end="60.14" style="--delay: 4.2s;">
+            <span class="verse-card__index">VIII</span>
+            <p>Habibin Hürmetine kes bu halkın dilini mı</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
